@@ -36,7 +36,8 @@ const captureTriggers = [
 
 const isCapture =
   message.startsWith("/capture ") ||
-  captureTriggers.some(trigger => lowerMessage.includes(trigger));
+  captureTriggers.some(trigger => lowerMessage.startsWith(trigger));
+  
 
 if (isCapture) {
   let captureText = message
